@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../views';
+@source '../../app';
+
+@theme {
+    --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink-950: #050505;
+    --color-ink-900: #0d0d0d;
+    --color-ink-800: #171717;
+    --color-ink-700: #262626;
+    --color-ink-600: #3a3a3a;
+
+    /* Premium crimson scale built around the logo red (#b32927) */
+    --color-brand-50: #fbf3f2;
+    --color-brand-100: #f6e2e0;
+    --color-brand-200: #ecc0bc;
+    --color-brand-300: #e0857f;
+    --color-brand-400: #d13b35;
+    --color-brand-500: #b32927;
+    --color-brand-600: #951f1d;
+    --color-brand-700: #7a1816;
+    --color-brand-800: #5e1211;
+    --color-brand-900: #470d0c;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body { @apply bg-neutral-100 text-neutral-800 antialiased; }
+    ::selection { background: rgb(179 41 39 / .2); }
+    [x-cloak] { display: none !important; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+}
+
+@utility container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+    @apply btn relative isolate overflow-hidden text-white ring-1 ring-brand-800/70 active:scale-[.98];
+    background: linear-gradient(180deg, #d43a34 0%, #b32927 48%, #8c1d1b 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 -2px 0 rgb(0 0 0 / .18), 0 10px 28px -8px rgb(179 41 39 / .65);
+    text-shadow: 0 1px 1px rgb(0 0 0 / .25);
+    &::after {
+        content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .28) 48%, transparent 66%);
+        transform: translateX(-120%); transition: transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+    &:hover {
+        background: linear-gradient(180deg, #dc443e 0%, #bd2d2a 48%, #941f1d 100%);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / .32), inset 0 -2px 0 rgb(0 0 0 / .18), 0 16px 36px -8px rgb(179 41 39 / .8);
+    }
+    &:hover::after { transform: translateX(120%); }
+}
+/* Metallic crimson text */
+@utility text-crimson {
+    background: linear-gradient(100deg, #e5544d 0%, #c22f2b 35%, #8f1d1b 70%, #c8352f 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@utility btn-dark {
+    @apply btn bg-gradient-to-b from-ink-700 to-ink-950 text-white shadow-[inset_0_1px_0_rgb(255_255_255/.12),0_8px_20px_-8px_rgb(0_0_0/.6)] ring-1 ring-black hover:from-ink-600 hover:to-ink-900;
+}
+@utility btn-ghost {
+    @apply btn border border-white/70 bg-white/60 text-neutral-800 shadow-[inset_0_1px_0_rgb(255_255_255/.8),0_4px_14px_-6px_rgb(0_0_0/.15)] backdrop-blur-xl hover:bg-white/90;
+}
+@utility btn-glass {
+    @apply btn border border-white/15 bg-white/[.07] text-white shadow-[inset_0_1px_0_rgb(255_255_255/.15)] backdrop-blur-xl hover:border-white/30 hover:bg-white/[.14];
+}
+@utility btn-sm {
+    @apply px-3.5 py-2 text-xs rounded-lg;
+}
+@utility label {
+    @apply mb-1.5 block text-sm font-medium text-neutral-700;
+}
+@utility input {
+    @apply block w-full rounded-xl border border-neutral-200/80 bg-white/80 backdrop-blur px-3.5 py-2.5 text-sm text-neutral-900 placeholder-neutral-400 shadow-sm transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none;
+}
+@utility input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/15;
+}
+@utility card {
+    @apply rounded-2xl border border-white/80 bg-white/70 shadow-[inset_0_1px_0_rgb(255_255_255/.9),0_1px_2px_rgb(0_0_0/.04),0_12px_32px_-12px_rgb(13_13_13/.14)] backdrop-blur-2xl;
+}
+/* Light frosted glass */
+@utility glass {
+    @apply border border-white/70 bg-white/55 shadow-[inset_0_1px_0_rgb(255_255_255/.9),0_20px_50px_-20px_rgb(13_13_13/.25)] backdrop-blur-2xl backdrop-saturate-150;
+}
+/* Dark smoked glass */
+@utility glass-dark {
+    @apply border border-white/10 bg-white/[.06] shadow-[inset_0_1px_0_rgb(255_255_255/.12),0_24px_60px_-24px_rgb(0_0_0/.8)] backdrop-blur-2xl backdrop-saturate-150;
+}
+@utility chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/80 bg-white/70 backdrop-blur px-2.5 py-1 text-xs font-medium text-neutral-600;
+}
+@utility badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+@utility section-title {
+    @apply font-display text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl;
+}
+@utility eyebrow {
+    @apply text-xs font-semibold tracking-[.2em] text-brand-600 uppercase;
+}
+@utility prose-sm {
+    & p { @apply mb-3 leading-relaxed; }
+}
+
+/* dual range slider */
+.range-dual { pointer-events: none; position: absolute; inset: 0; width: 100%; appearance: none; background: transparent; height: 1.5rem; }
+.range-dual::-webkit-slider-thumb { pointer-events: auto; appearance: none; width: 20px; height: 20px; border-radius: 9999px; background: #fff; border: 3px solid var(--color-brand-500); box-shadow: 0 1px 4px rgb(0 0 0 / .2); cursor: grab; }
+.range-dual::-moz-range-thumb { pointer-events: auto; width: 16px; height: 16px; border-radius: 9999px; background: #fff; border: 3px solid var(--color-brand-500); cursor: grab; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Hero */
+@keyframes kenburns { from { transform: scale(1.02) translate3d(0,0,0); } to { transform: scale(1.14) translate3d(-2%,-1%,0); } }
+.animate-kenburns { animation: kenburns 9s ease-out forwards; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+
+/* ------------------------------------------------------------------ Motion
+   Scroll reveals are driven by resources/js/motion.js. CSS only pre-hides them for
+   the few ms before the script boots (html.motion-ready is set in <head> only when
+   motion is allowed, and removed by a watchdog if the script never loads). */
+.motion-ready:not(.motion-booted) :is([data-reveal], [data-split], [data-count], [data-stagger] > *) { opacity: 0; }
+
+/* Split-word headings: each word rises out of its own mask */
+.split-mask { display: inline-block; overflow: clip; overflow-clip-margin: .12em; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split-word { display: inline-block; transform-origin: 0 100%; will-change: transform; }
+
+@supports (animation-timeline: scroll()) {
+    /* Parallax: banner photos drift slower than the page */
+    .parallax-img { animation: parallax linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; scale: 1.18; }
+}
+@keyframes parallax { from { transform: translate3d(0,-9%,0); } to { transform: translate3d(0,9%,0); } }
+
+/* Gentle page fade on load and on every wire:navigate visit */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+main#main { animation: page-in .5s ease-out both; }
+
+/* Soft floating glow for dark sections */
+@keyframes drift { 0%, 100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(4%,6%,0) scale(1.08); } }
+.animate-drift { animation: drift 14s ease-in-out infinite; }
+
+/* WhatsApp button: soft pop-in, barely-there float and one slow pulse ring */
+@keyframes wa-pop { from { opacity: 0; transform: translateY(16px) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes wa-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes wa-ripple { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+.wa-pop { animation: wa-pop .6s cubic-bezier(.2,.8,.2,1) 1.2s both; }
+.wa-float { animation: wa-float 4.5s ease-in-out infinite; }
+.wa-ripple { animation: wa-ripple 3.2s cubic-bezier(.2,.6,.3,1) 2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-kenburns, .hero-in, .animate-drift, main#main,
+    .parallax-img,
+    .wa-pop, .wa-float, .wa-ripple { animation: none !important; }
+    .wa-ripple { display: none; }
+    .parallax-img { scale: 1; }
+    html { scroll-behavior: auto; }
+}
